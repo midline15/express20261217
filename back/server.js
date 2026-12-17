@@ -44,14 +44,14 @@ app.get('/api/student', async (req, res) => {
 
     let query = `
       SELECT * 
-      FROM STUDENT`
+      FROM STUDENT
+      `
+    let searchQuery = `WHERE STU_NAME LIKE '%' || '${keyword}' || '%' OR STU_NO LIKE '%' || '${keyword}' || '%'`
 
     if(category != null && category != undefined && category != ""){
-      query += ` WHERE ${category} LIKE '%' || '${keyword}' || '%'`
+      searchQuery = ` WHERE ${category} LIKE '%' || '${keyword}' || '%'`
     }
-    console.log(query);
-
-    const result = await connection.execute(query);
+    const result = await connection.execute(query + searchQuery);
     const columnNames = result.metaData.map(column => column.name);
     // 쿼리 결과를 JSON 형태로 변환
     const rows = result.rows.map(row => {

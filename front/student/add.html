@@ -34,7 +34,10 @@
         <!-- html. 반드시 id가 app인 태그 안에서 작업 -->
         <!-- (script 맨 하단 app.mount('#app'); 여기 아이디와 같아야 함) -->
         <div>
-            <div>학번 : <input v-model="stuNo"></div>
+            <div>
+                학번 : <input v-model="stuNo">
+                <button>중복체크</button>
+            </div>
             <div>이름 : <input v-model="stuName"></div>
             <div>학과 : <input v-model="stuDept"></div>
             <div>학년 : <input v-model="stuGrade"></div>

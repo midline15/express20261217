@@ -36,12 +36,14 @@
             </div>
             <table>
                 <tr>
+                    <th></th>
                     <th>학번</th>
                     <th>이름</th>
                     <th>학과</th>
                     <th>학년</th>
                 </tr>
                 <tr v-for="item in list">
+                    <td><input type="checkbox" :value="item.STU_NO" v-model="selectedList"></td>
                     <td>{{item.STU_NO}}</td>
                     <td><a href="javascript:;" @click="fnView(item.STU_NO)">{{item.STU_NAME}}</a></td>
                     <td>{{item.STU_DEPT}}</td>
@@ -50,6 +52,7 @@
             </table>
             <div>
                 <a href="/student/add"><button>추가</button></a>
+                <button @click="fnRemove">삭제</button>
             </div>
         </div>
     </div>
@@ -64,6 +67,7 @@
                 list:[],
                 keyword:"",
                 category:"",
+                selectedList:[],
             };
         },
         methods: {
@@ -74,9 +78,22 @@
                     .then(res => res.json())
                     .then(data => self.list = data.list)
             },
+
             fnView(stuNo){
                 location.href = `/student/${stuNo}`;
-            }
+            },
+
+            fnRemove() {
+                let self = this;
+                fetch(`http://localhost:3000/api/student/${self.selectedList.join(',')}`, {
+                    method: "DELETE",
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        alert("삭제됨");
+                        location.href = "/student";
+                    })
+            },
         }, // methods
         mounted() {
             // 처음 시작할 때 실행되는 부분
